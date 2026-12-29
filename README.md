@@ -1,6 +1,6 @@
 # Paperproof
 
-**Can a single change in print width save a figure?** Paperproof is a personal preflight agent for people who prepare research figures. It measures the smallest readable text and the effective resolution of each bitmap, locates possible panel lettering mistakes, then tests a proposed fix. The interface is available in English and Chinese.
+**Can a single change in print width save a figure?** Paperproof is a personal preflight agent for people who prepare research figures. It measures the smallest readable text and the effective resolution of each bitmap, locates possible panel lettering mistakes, then tests a proposed fix. The interface is available in English and Chinese. The half-circle in the toolbar switches between a paper and a graphite workspace. Only the controls and canvas surround change colour.
 
 ![Synthetic four-panel illustration with three flagged regions](examples/original.png)
 
@@ -56,7 +56,7 @@ The standard tests use Node 22 and Python with no installed packages. They cover
 
 ### Interpretation and privacy
 
-Widths refer to the full page including its margins. Ppi is computed from the placed pixel size. The largest scale of the placement matrix handles rotated, sheared and stretched bitmaps conservatively. Font size is estimated from transformed type height. The label heuristic looks for standalone A–H in reading order. Check clipping, masks, outlined text, substitutions and scientific content by eye. There is no OCR. The profiles illustrate common layout constraints. Follow the requirements of your publisher.
+Widths refer to the full page including its margins. Ppi is computed from the placed pixel size. The largest scale of the placement matrix handles rotated, sheared and stretched bitmaps conservatively. Font size is estimated from transformed type height. The label heuristic looks for standalone A–H in reading order. It suggests a visual review when panel labels use multiple reported families, their sizes differ by more than both 0.5 pt and 10%, or nearby horizontal labels have a baseline offset above 0.6 mm. These are local heuristics. PDF readers may return generic font families. The report omits font family names. Check clipping, masks, outlined text, substitutions and scientific content by eye. There is no OCR. The profiles illustrate common layout constraints. Follow the requirements of your publisher.
 
 The service accepts no figure uploads. The browser requests the application and rules, then inspects files locally. The JSON report omits filenames, document text and image bytes. It still includes geometry, measurement results and detected panel letters. Review it before sharing.
 

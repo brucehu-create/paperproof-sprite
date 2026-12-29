@@ -5,7 +5,7 @@ function field(px) {
   canvas.width=px;canvas.height=px*0.45;
   const ctx=canvas.getContext('2d');
   const grid=ctx.createImageData(canvas.width,canvas.height);
-  const palette=[[224,241,233],[101,197,176],[22,132,132],[25,78,103],[16,42,70]];
+  const palette=[[243,246,250],[192,213,234],[116,158,202],[61,108,162],[30,56,92]];
   for(let y=0;y<canvas.height;y++) for(let x=0;x<px;x++){
     const u=x/px,v=y/canvas.height;
     const outside=Math.sin(u*13+v*3.4)+Math.cos(v*7.1-u*5.7)+.6*Math.sin(v*11+u*6.5);
@@ -40,7 +40,7 @@ export function specimen(rebuilt=false,target={width:170,pt:7,dpi:300},recipe=lo
   const pageWidth=narrow?500:1000, pageHeight=narrow?1292:660;
   const floor=rebuilt?recipe.font:0;
   const detail=rebuilt?recipe.pixels:480;
-  const teal='#097b76',gold='#c78543',ink='#23394c',grid='#dbe3e8';
+  const seriesA='#396b9f',seriesB='#ad6b50',ink='#303640',grid='#e2e5e9';
   const list=['<svg xmlns="http://www.w3.org/2000/svg" width="'+pageWidth+'" height="'+pageHeight+'" viewBox="0 0 '+pageWidth+' '+pageHeight+'" font-family="Arial, sans-serif">','<rect width="100%" height="100%" fill="white"/>'];
   const put=svg=>list.push(svg);
   const label=(x,y,txt,size=16,anchor='start',weight=400,color=ink)=>
@@ -62,7 +62,7 @@ export function specimen(rebuilt=false,target={width:170,pt:7,dpi:300},recipe=lo
   }
   axes(70,76,'Time (min)',!rebuilt);
   for(let idx=0;idx<2;idx++){
-    const color=[teal,gold][idx];
+    const color=[seriesA,seriesB][idx];
     const values=idx===0?[18,21,34,31,39,47,50,62,69,70,81]:[10,18,20,26,24,32,37,35,44,48,52];
     const coords=values.map((n,i)=>[70+i*40,256-2*n]);
     const ribbon=coords.map(([x,y],i)=>x+','+(y-9-i%3*2)).concat(coords.map(([x,y],i)=>x+','+(y+9+i%3*2)).reverse());
@@ -72,22 +72,22 @@ export function specimen(rebuilt=false,target={width:170,pt:7,dpi:300},recipe=lo
   }
   if(narrow)put('<g transform="translate(-488 318)">');
   put('<image x="558" y="76" width="400" height="180" href="'+field(detail)+'"/>');
-  for(let i=0;i<9;i++)put('<rect x="'+(675+i*18)+'" y="272" width="18.2" height="9" fill="'+['#e0f1e9','#a7dfce','#65c5b0','#3ca59a','#168484','#146675','#194e67','#183c5b','#102a46'][i]+'"/>');
+  for(let i=0;i<9;i++)put('<rect x="'+(675+i*18)+'" y="272" width="18.2" height="9" fill="'+['#f3f6fa','#dae5f2','#c0d5ea','#9abadd','#749eca','#5985b6','#3d6ca2','#2e5280','#1e385c'][i]+'"/>');
   label(661,282,'Low',15,'end');label(850,282,'High',15);
   if(narrow)put('</g><g transform="translate(0 314)">');
   axes(70,398,'Interval (min)');
   [14,26,48,71,80,64,51,29,19,9].forEach((val,i)=>{
     const x=80+i*39;
-    put('<rect x="'+x+'" y="'+(578-2*val)+'" width="26" height="'+(val*2)+'" rx="3" fill="'+teal+'" opacity="'+(.42+.55*val/80)+'"/>');
+    put('<rect x="'+x+'" y="'+(578-2*val)+'" width="26" height="'+(val*2)+'" rx="3" fill="'+seriesA+'" opacity="'+(.42+.55*val/80)+'"/>');
     line(x+13,578-val*2-9,x+13,578-val*2+9,ink,1.4);
     line(x+8,578-val*2-9,x+18,578-val*2-9,ink,1.4);
   });
   if(narrow)put('</g><g transform="translate(-488 632)">');
   axes(558,398,'Reference value');
-  line(562,559,953,422,'#93adb8',2.2);
+  line(562,559,953,422,'#a2a8ad',2.2);
   for(let i=0;i<61;i++) {
     const t=((i*37)%61)/62;
-    dot(570+375*t,551-126*t+Math.sin(34*i)*13+Math.sin(61*i)*11+(i%2?7:-8),4.8,i%2?gold:teal,.8);
+    dot(570+375*t,551-126*t+Math.sin(34*i)*13+Math.sin(61*i)*11+(i%2?7:-8),4.8,i%2?seriesB:seriesA,.8);
   }
   if(narrow)put('</g>');
   put('</svg>');

@@ -130,3 +130,41 @@ test('every proposed tenth of a millimetre satisfies the measured scale constrai
   }
   assert.ok(proposals>30);
 });
+
+test('inconsistent panel type leads to human review without exporting family names',()=>{
+  const page=example(true);
+  for(const item of page.text.slice(0,4))item.family='Private typeface';
+  page.text[3].family='Different typeface';
+  const result=plan(page,profile);
+  assert.equal(result.decision,'review');
+  assert.deepEqual(result.review,['letterStyle']);
+  assert.equal(result.panelStyle.families,2);
+  assert.doesNotMatch(JSON.stringify(receipt(result,profile,{mode:'bundled'})),/typeface/);
+  page.text[3].family='Private typeface';
+  page.text[3].size=24;
+  assert.deepEqual(plan(page,profile).review,['letterStyle']);
+});
+
+test('only close horizontal pairs are compared for panel baseline shifts',()=>{
+  const page=example(true);
+  for(const item of page.text.slice(0,4))item.baseline=item.y+20;
+  assert.equal(plan(page,profile).panelStyle.baselineMm,0);
+  page.text[1].baseline+=5;
+  const shifted=plan(page,profile);
+  approx(shifted.panelStyle.baselineMm,.85);
+  assert.deepEqual(shifted.review,['baselines']);
+  assert.equal(shifted.decision,'review');
+  page.text[1].baseline=null;
+  assert.deepEqual(plan(page,profile).review,[]);
+});
+
+test('a request beyond the example artwork budget goes to manual review',async()=>{
+  const {localRecipe,validRecipe,specimen}=await import('../public/specimen.mjs');
+  const narrow=localRecipe({...profile,width:85});
+  assert.equal(narrow.layout,'stack');
+  assert.ok(validRecipe(narrow));
+  assert.ok(!validRecipe({...narrow,pixels:-1}));
+  const extreme={width:30,pt:20,dpi:2400};
+  assert.equal(localRecipe(extreme).layout,'manual');
+  assert.throws(()=>specimen(true,extreme),/budget/);
+});

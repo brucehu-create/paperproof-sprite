@@ -60,6 +60,12 @@ def exercise(browser, address, mode, directory):
 
     verdict('fix')
     assert tab.locator('.pin').count() == 3
+    pixels = tab.eval_on_selector('#preview canvas','el=>el.toDataURL()')
+    tab.click('#appearance')
+    assert tab.get_attribute('html','data-look') == 'graphite'
+    assert pixels == tab.eval_on_selector('#preview canvas','el=>el.toDataURL()')
+    tab.click('#appearance')
+    assert tab.get_attribute('html','data-look') == 'paper'
     tab.locator('.pin').last.click()
     assert tab.locator('#pins .region').count() == 1
     for target in ['column','line','a4','spread']:
@@ -93,6 +99,14 @@ def exercise(browser, address, mode, directory):
         verdict('review')
         assert float(tab.input_value('#mm'))==38.1
         tab.click('[data-width="170"]')
+    mixed = b'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360"><text font-size="24" font-family="Arial" x="20" y="42">A</text><text font-family="Georgia" font-size="24" x="540" y="47">B</text></svg>'
+    tab.set_input_files('#input',{'name':'labels.svg','mimeType':'image/svg+xml','buffer':mixed})
+    verdict('review')
+    assert 'different type styles' in tab.inner_text('#issues')
+    assert 'misaligned' in tab.inner_text('#issues')
+    report = json.loads(download('#save','mixed.json').read_bytes())
+    assert sorted(report['review']) == ['baselines','letterStyle']
+    assert not any(fragment in str(report) for fragment in ['Arial','Georgia','labels.svg'])
     tab.click('#locale')
     assert '科研图表' in tab.inner_text('h1')
     assert not errors,errors

@@ -21,6 +21,12 @@
   "labels": "ABCD",
   "expected": "ABCD",
   "textCount": 40,
+  "panelStyle": {
+    "families": 1,
+    "min": 13.492913385826775,
+    "max": 13.492913385826775,
+    "baselineMm": 0
+  },
   "review": [],
   "interval": {
     "low": 164.7,
@@ -87,6 +93,12 @@
     "labels": "ABCC",
     "expected": "ABCD",
     "textCount": 40,
+    "panelStyle": {
+      "families": 1,
+      "min": 13.492913385826775,
+      "max": 13.492913385826775,
+      "baselineMm": 0
+    },
     "review": [],
     "interval": {
       "low": 247,

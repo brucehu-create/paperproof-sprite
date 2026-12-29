@@ -138,7 +138,7 @@ export async function readSvg(xml) {
   root.style.setProperty('width',w+'px','important');root.style.setProperty('height',h+'px','important');
   root.style.setProperty('display','block','important');
   const holder=document.createElement('div');
-  holder.style.cssText='all:initial;position:fixed;left:0;top:0;z-index:-10;opacity:0;pointer-events:none;overflow:hidden;contain:strict;width:1px;height:1px;';
+  holder.style.cssText='all:initial;color-scheme:light;color:#000;position:fixed;left:0;top:0;z-index:-10;opacity:0;pointer-events:none;overflow:hidden;contain:strict;width:1px;height:1px;';
   const shadow=holder.attachShadow({mode:'closed'});
   const text=[],images=[],review=new Set();
   let imagePixels=0;
@@ -168,7 +168,9 @@ export async function readSvg(xml) {
       const size=parseFloat(style.fontSize)*Math.hypot(m[2],m[3]);
       const rect=bounds(m,box.x,box.y,box.width,box.height);
       if(rect.x+rect.w<=0||rect.y+rect.h<=0||rect.x>=w||rect.y>=h)continue;
-      text.push({...rect,str,size});
+      const family=style.fontFamily.split(',')[0].replace(/["']/g,'').trim();
+      const baseline=Math.abs(m[1])<.001 && m[0]>0 ? xy(m,0,n.getStartPositionOfChar(0).y)[1] : null;
+      text.push({...rect,str,size,family,baseline});
     }
     if(svg.querySelector('use'))review.add('symbols');
   }finally{holder.remove()}
@@ -220,10 +222,16 @@ async function pdf(fileBytes,index) {
       if(!item.str?.trim())continue;
       const matrix=lib.Util.transform(vp.transform,item.transform);
       const size=Math.hypot(matrix[2],matrix[3]);
-      const x=matrix[4],y=matrix[5]-size*.85;
-      const glyphWidth=Math.max(1,item.width*(vp.userUnit||1));
-      if(x+glyphWidth<0||y+size<0||x>w||y>h)continue;
-      text.push({x,y,w:glyphWidth,h:size,str:item.str,size});
+      const style=content.styles[item.fontName]||{};
+      const units=Math.hypot(matrix[0],matrix[1]);
+      if(!units||!size)continue;
+      const ascent=Number.isFinite(style.ascent)?style.ascent:.85;
+      const glyphWidth=Math.max(1,item.width*Math.hypot(vp.transform[0],vp.transform[1]));
+      const rect=bounds(matrix,0,ascent-1,glyphWidth/units,1);
+      if(rect.x+rect.w<0||rect.y+rect.h<0||rect.x>w||rect.y>h)continue;
+      const family=style.fontFamily||'';
+      const baseline=Math.abs(matrix[1])<.001 && matrix[0]>0 && !style.vertical?matrix[5]:null;
+      text.push({...rect,str:item.str,size,family,baseline});
     }
     const measured=pdfPictures(operations,vp.transform,lib.OPS,lib.Util.transform);
     const scaled=pg.getViewport({scale:canvas.width/w});

@@ -43,8 +43,27 @@ export function panelLetters(text,width,height) {
   }
   const ordered=rows.flatMap(r=>r.sort((left,right)=>left.x-right.x));
   if (ordered[0].letter!=='A' || ordered.length>8) return [];
-  // A list of single letters along an axis is ambiguous. Keep it out of automatic passing.
   return ordered;
+}
+
+// Review similarly placed labels, without assuming every scientific layout is a grid.
+// Family names are document content. Only aggregate counts leave this calculation.
+export function lettering(letters,scale) {
+  if(!letters.length)return null;
+  const sizes=letters.map(item=>item.size*scale/MM_PER_PT);
+  const families=new Set(letters.map(item=>item.family?.trim().toLowerCase()).filter(Boolean));
+  const min=Math.min(...sizes),max=Math.max(...sizes);
+  let baselineMm=0;
+  // Limit baseline comparisons to close horizontal pairs of unrotated labels.
+  // Intentionally staggered panels are never moved or counted as hard failures.
+  for(let left=0;left<letters.length;left++)for(let right=left+1;right<letters.length;right++){
+    const a=letters[left],b=letters[right];
+    if(!Number.isFinite(a.baseline)||!Number.isFinite(b.baseline))continue;
+    const line=Math.max(a.size,b.size);
+    const gap=Math.abs(a.baseline-b.baseline);
+    if(Math.abs(a.x-b.x)>2.5*line && gap<line*.55)baselineMm=Math.max(baselineMm,gap*scale);
+  }
+  return {families:families.size,min,max,baselineMm};
 }
 
 const finitePositive = value => Number.isFinite(value) && value > 0;
@@ -80,6 +99,9 @@ export function audit(page, profile) {
     factor:profile.pt/minPt});
   if(!safeText.length) skip.add('text');
   const letters=panelLetters(safeText,page.w,page.h);
+  const style=lettering(letters,scale);
+  if(style && (style.families>1 || style.max-style.min>Math.max(.5,style.min*.1)))skip.add('letterStyle');
+  if(style && style.baselineMm>.6)skip.add('baselines');
   const sequence=letters.map(t=>t.letter).join('');
   const expected='ABCDEFGH'.slice(0,letters.length);
   if(!sequence) skip.add('panels');
@@ -96,6 +118,7 @@ export function audit(page, profile) {
   return {page:page.number||1,format:page.format,width:profile.width,height:scale*page.h,
     minDpi:finitePositive(minDpi)?minDpi:null, minPt:finitePositive(minPt)?minPt:null,
     sample:!!page.sample,images,labels:sequence,expected,textCount:safeText.length,
+    panelStyle:style,
     issues,review:[...skip],interval,decision:issues.length?'fix':skip.size?'review':'clear'};
 }
 
