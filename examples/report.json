@@ -1,0 +1,160 @@
+{
+  "schema": "paperproof/1",
+  "rules": {
+    "mode": "bundled",
+    "status": "offline",
+    "revision": "2026.12.29"
+  },
+  "profile": {
+    "id": "spread",
+    "width": 170,
+    "pt": 7,
+    "dpi": 300
+  },
+  "page": 1,
+  "format": "SVG",
+  "width": 170,
+  "height": 112.2,
+  "minDpi": 597.6470588235294,
+  "minPt": 7.228346456692915,
+  "sample": true,
+  "labels": "ABCD",
+  "expected": "ABCD",
+  "textCount": 40,
+  "review": [],
+  "interval": {
+    "low": 164.7,
+    "high": 220,
+    "compatible": true,
+    "unknown": false,
+    "suggested": 170,
+    "lower": 164.6296296296296,
+    "upper": 338.6666666666667
+  },
+  "decision": "clear",
+  "next": "done",
+  "trace": [
+    "policy",
+    "readSvg",
+    "measure",
+    "letters",
+    "bounds",
+    "done"
+  ],
+  "proof": null,
+  "replay": {
+    "layout": "grid",
+    "pixels": 1600,
+    "expectedPt": 7.228346456692913,
+    "expectedPpi": 597.6470588235294,
+    "matched": true
+  },
+  "images": [
+    {
+      "x": 558,
+      "y": 76,
+      "w": 400,
+      "h": 180,
+      "dpi": 597.6470588235294,
+      "px": 1600,
+      "py": 720,
+      "widthMM": 68,
+      "neededX": 804,
+      "neededY": 362
+    }
+  ],
+  "issues": [],
+  "before": {
+    "schema": "paperproof/1",
+    "rules": {
+      "mode": "bundled",
+      "status": "offline",
+      "revision": "2026.12.29"
+    },
+    "profile": {
+      "id": "spread",
+      "width": 170,
+      "pt": 7,
+      "dpi": 300
+    },
+    "page": 1,
+    "format": "SVG",
+    "width": 170,
+    "height": 112.2,
+    "minDpi": 179.29411764705878,
+    "minPt": 4.818897637795277,
+    "sample": true,
+    "labels": "ABCC",
+    "expected": "ABCD",
+    "textCount": 40,
+    "review": [],
+    "interval": {
+      "low": 247,
+      "high": 101.6,
+      "compatible": false,
+      "unknown": false,
+      "suggested": null,
+      "lower": 246.9444444444444,
+      "upper": 101.6
+    },
+    "decision": "fix",
+    "next": "regenerate",
+    "trace": [
+      "policy",
+      "readSvg",
+      "measure",
+      "letters",
+      "bounds",
+      "regenerate"
+    ],
+    "proof": null,
+    "images": [
+      {
+        "x": 558,
+        "y": 76,
+        "w": 400,
+        "h": 180,
+        "dpi": 179.29411764705878,
+        "px": 480,
+        "py": 216,
+        "widthMM": 68,
+        "neededX": 804,
+        "neededY": 362
+      }
+    ],
+    "issues": [
+      {
+        "kind": "pixels",
+        "x": 558,
+        "y": 76,
+        "w": 400,
+        "h": 180,
+        "dpi": 179.29411764705878,
+        "px": 480,
+        "py": 216,
+        "widthMM": 68,
+        "neededX": 804,
+        "neededY": 362
+      },
+      {
+        "kind": "type",
+        "x": 245.296875,
+        "y": 299,
+        "w": 49.072265625,
+        "h": 11,
+        "pt": 4.818897637795277,
+        "factor": 1.452614379084967,
+        "count": 1
+      },
+      {
+        "kind": "letters",
+        "x": 518,
+        "y": 345,
+        "w": 20.234375,
+        "h": 31,
+        "sequence": "ABCC",
+        "expected": "ABCD"
+      }
+    ]
+  }
+}

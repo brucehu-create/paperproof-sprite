@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "revision": "2026.12.29",
+  "profiles": [
+    {"id": "spread", "title": "Two columns", "zh": "双栏图", "width": 170, "dpi": 300, "pt": 7},
+    {"id": "column", "title": "Single column", "zh": "单栏图", "width": 85, "dpi": 300, "pt": 7},
+    {"id": "a4", "title": "A4 handout", "zh": "A4 讲义", "width": 180, "dpi": 300, "pt": 8},
+    {"id": "line", "title": "Fine print", "zh": "精细印刷", "width": 150, "dpi": 600, "pt": 7}
+  ]
+}

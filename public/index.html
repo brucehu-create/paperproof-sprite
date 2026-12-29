@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check image resolution, label size and panel order at the width you intend to print. Figures stay in your browser.">
+  <title>Paperproof · Figure preflight</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <div class="logo"><img src="./mark.svg" alt="" width="35" height="35">Paperproof</div>
+      <div class="nav">
+        <button id="privacy" class="plain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span data-t="private"></span></button>
+        <button id="locale" class="ghost">中文</button>
+        <button id="pick" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 6 5-6 5 6M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span data-t="open"></span></button>
+        <input hidden type="file" accept=".svg,.png,.jpg,.jpeg,.pdf" id="input">
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div><h1 data-t="heading"></h1><p data-t="summary"></p></div>
+      <div class="target"><label for="preset" data-t="preset"></label><select id="preset"></select></div>
+    </section>
+    <section id="warning" role="alert" hidden></section>
+    <div id="editor" class="editor" aria-busy="true">
+      <section class="sheet panel">
+        <div class="filename"><div class="filelabel"><span id="ext">SVG</span><b id="filename"></b></div>
+          <div id="split" role="group" class="split"><button id="draft" data-t="draft"></button><button id="new" data-t="after"></button></div>
+          <div class="pager" id="pager" hidden><button id="prev" class="ghost">←</button><span id="page"></span><button id="next" class="ghost">→</button></div>
+          <button id="sample" class="plain" data-t="back" hidden></button>
+        </div>
+        <div id="stage" class="stage">
+          <div id="paper" class="paper">
+            <div id="preview"></div><div id="pins"></div>
+          </div>
+          <div class="loading" id="busy" role="status" data-t="reading"></div>
+        </div>
+        <div class="size">
+          <div class="sizeLabel"><label for="scale" data-t="width"></label><div class="mm"><input id="mm" inputmode="decimal" type="number" min="30" max="220" step="0.1" value="170"><span>mm</span></div></div>
+          <input id="scale" type="range" min="30" max="220" step="0.1" value="170">
+          <div class="ticks"><span>30</span><button data-width="85">85 mm</button><button data-width="170">170 mm</button><span>220</span></div>
+        </div>
+      </section>
+      <section class="results panel">
+        <div class="row"><span class="kicker" data-t="results"></span><span id="status" aria-live="polite"></span></div>
+        <div id="numbers"></div>
+        <div class="recommend"><h2 id="assessment"></h2><p id="note"></p></div>
+        <div id="band"></div>
+        <div id="issues"></div>
+        <div class="actions"><button class="primary" id="act"></button><button id="save" class="ghost" data-t="receipt"></button></div>
+        <p id="minor" class="minor"></p>
+      </section>
+    </div>
+    <details id="details">
+      <summary><span data-t="history"></span><span class="stamp" id="source"></span></summary>
+      <div class="detailsBody">
+        <section><h3 data-t="steps"></h3><ol id="trace"></ol><p id="calculation"></p></section>
+        <section><h3 data-t="policy"></h3><p id="limits"></p><p id="mode"></p>
+          <div class="inputs"><label><span data-t="resolution"></span><input id="dpi" type="number" min="72" max="2400" step="1" value="300"> ppi</label>
+          <label><span data-t="font"></span><input id="pt" type="number" min="3" max="20" step=".1" value="7"> pt</label></div>
+          <button class="plain" id="reset" data-t="reset"></button>
+        </section>
+      </div>
+    </details>
+    <div class="foot"><span data-t="filetypes"></span><button id="method" class="plain" data-t="method"></button></div>
+  </main>
+  <dialog id="info"><button class="ghost close" id="close">×</button><h2 data-t="method"></h2><div id="infoText"></div></dialog>
+  <div id="drop" hidden data-t="drop"></div>
+  <noscript>Enable JavaScript for local figure inspection.</noscript>
+  <script type="module" src="./app.mjs"></script>
+</body></html>
