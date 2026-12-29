@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-29T08:02:57+00:00",
+  "source": "connector",
+  "resource": "brucehu-create/paperproof-sprite/rules/print.json",
+  "blob": "7a29d2df3ef6b78114d63aaf5a7eeae2f5d11e77",
+  "revision": "2026.12.29",
+  "profiles": 4,
+  "layouts": {
+    "spread": "grid",
+    "column": "stack",
+    "a4": "grid",
+    "line": "grid"
+  },
+  "plansMatchRecalculation": true
+}

@@ -24,11 +24,19 @@ Only the synthetic illustration has a source generator. For your own PDFs, SVGs,
 
 ### Where the agent runs
 
+On 29 December at 08:02 UTC, the private Sprite fetched the [four print profiles](https://github.com/brucehu-create/paperproof-sprite/blob/94517ddf20efd82d34dc78bcf7c718505ce76c2f/rules/print.json) through the GitHub connector. The [recorded check](examples/connector-check.json) contains the returned Git blob ID and the layout selected for each profile. All four plans matched an independent run of the planner on the same rules. The video demonstrates the browser workflow with bundled profiles. The check records a single server run.
+
 * A Fly.io Sprite runs [the policy reader](server.py) and [the layout planner](planner.py). The GitHub connector reads the versioned [print profiles](rules/print.json). On refresh, the planner tries alternative arrangements under the type and pixel budgets of each profile. A change to a profile changes these plans without a deployment.
 * The browser reads one page in memory. It derives a lower width bound from type and an upper bound from bitmaps. It remeasures a candidate at a tenth of a millimetre before proposing a size change. If the two bounds conflict, it asks for a source edit. For the built-in example, it can execute the server plan on approval and compare an independent measurement with the forecast.
 * The decision loop is deterministic and requires no model subscription. The sample consists of synthetic curves and a procedural colour field. It contains no study data.
 
 **How to verify the connector.** Check `/api/rules` for `source.mode` equal to `connector`, the rules blob ID and the check time. The same ID appears in the agent log. A live result can be cached for 20 minutes. An unavailable or unconfigured connection uses bundled profiles and retries on a request after 90 seconds. A bundled result does not establish a live connection. Offline and custom settings use the local planner.
+
+To reproduce the layout choices without a Sprite, run `git rev-parse HEAD:rules/print.json` in this checkout and compare the output to the recorded blob. Then run
+
+```sh
+python -c "import json,planner,pathlib; rules=json.loads(pathlib.Path('rules/print.json').read_bytes()); print({k:v['layout'] for k,v in planner.plan_profiles(rules).items()})"
+```
 
 ### Run on your computer
 
