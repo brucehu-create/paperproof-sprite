@@ -1,6 +1,10 @@
 # Paperproof
 
-**Can a single change in print width save a figure?** Paperproof is a personal preflight agent for people who prepare research figures. It measures the smallest readable text and the effective resolution of each bitmap, locates possible panel lettering mistakes, then tests a proposed fix. The interface is available in English and Chinese. The half-circle in the toolbar switches between a paper and a graphite workspace. Only the controls and canvas surround change colour.
+[Watch the 27-second demo](https://github.com/brucehu-create/paperproof-sprite/raw/refs/heads/main/examples/Paperproof-demo.mp4) · [Download the offline app](https://github.com/brucehu-create/paperproof-sprite/raw/refs/heads/main/examples/Paperproof-offline.zip)
+
+At 85 mm, the bitmap in panel B clears 300 ppi but the smallest label shrinks to 2.41 pt. At 170 mm, neither passes. Paperproof is a personal preflight agent that checks whether any print width can satisfy both requirements. When it needs a new layout, it can rebuild the example from source and measure the result.
+
+To try it without a server, unzip the download and open `Paperproof.html` in Chrome or Edge. The offline copy includes the print profiles and PDF reader. It sends no network requests and does not demonstrate a live connector. Choose English or Chinese in the toolbar. The half-circle switches between paper and graphite without recolouring the figure.
 
 ![Synthetic four-panel illustration with three flagged regions](examples/original.png)
 
